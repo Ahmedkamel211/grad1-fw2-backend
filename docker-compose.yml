@@ -1,0 +1,17 @@
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: dvwa
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    name: labnet
+    driver: bridge
